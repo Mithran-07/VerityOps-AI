@@ -1,0 +1,75 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite3*
+*.lockfile
+.python/
+.uv-cache/
+.bootstrap-venv/
+
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Local operator credential; never commit its contents.
+.local-demo/operator-bootstrap.secret
+
+# Local environment and credentials
+.env*
+# Reserved for an explicitly reviewed, placeholder-only root template.
+# Review any environment template before committing it.
+!/.env.example
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+.local-demo/
+.aws/
+.ssh/
+.npmrc
+.pypirc
+
+# Additional databases and runtime state
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.session
+*.session-journal
+*.log
+*.pid
+*.har
+
+# Generated dependencies, caches and output (all project subdirectories)
+node_modules/
+.venv*/
+venv/
+dist/
+coverage/
+.coverage*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Machine-specific configuration
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary local output
+/tmp/
+/.tmp/
+
+# Raw local evidence. The reviewed aggregate summary is kept under docs/.
+/docs/evidence/
+
+# Media masters and native model artifacts.
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.gguf
+*.safetensors
+/artifacts/

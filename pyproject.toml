@@ -1,0 +1,28 @@
+[project]
+name = "verityops-ai"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.2",
+    "starlette==1.10.0",
+    "pydantic==2.12.5",
+    "langgraph==1.2.25",
+    "langgraph-checkpoint==4.3.2",
+    "langchain-core==1.9.2",
+    "langsmith==0.16.9",
+    "anyio==4.16.0",
+    "opentelemetry-api==1.46.1",
+    "opentelemetry-sdk==1.46.1",
+]
+
+[project.optional-dependencies]
+serve = ["uvicorn==0.34.2"]
+test = ["pytest==9.2.0", "httpx==0.28.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]
+# AnyIO >=4.16.0 resolves the deprecated Pytest 9.2 plugin alias, so the plugin no
+# longer needs to be disabled while strict warning-as-error checks remain active.
+addopts = "-ra"
+filterwarnings = ["error"]

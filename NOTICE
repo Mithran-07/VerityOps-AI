@@ -1,0 +1,14 @@
+VerityOps AI
+Copyright (c) 2026 Mithran A
+
+The original VerityOps AI application source, documentation, and project-created
+visual assets in this snapshot are covered by the MIT license in LICENSE.
+
+Python and JavaScript packages are installed separately from their lockfiles.
+Their upstream licenses and notices apply to those packages. See
+docs/THIRD_PARTY_NOTICES.md for the dependency and asset inventory.
+
+Ollama and model weights are external. The evaluated Qwen2.5-3B-Instruct model
+is subject to the Qwen Research License. This snapshot contains no model weights,
+installed dependency trees, compiled distributions, video masters, or audio.
+The linked LinkedIn video is hosted separately and is outside this MIT grant.

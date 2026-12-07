@@ -1,0 +1,137 @@
+/* VerityOps AI Design System Tokens — Light & Dark Semantic Themes
+ * CSP-compliant: uses polished system sans and monospace stacks without external font URLs. */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --canvas: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e7ebf0;
+  --hero-surface: #15161c;
+  --hero-panel: #1d1f27;
+  --hero-border: #323542;
+
+  /* Typography & Borders */
+  --text: #171923;
+  --muted: #4b5563;
+  --faint: #535f70;
+  --border: #e1e5eb;
+  --border-strong: #cfd5de;
+
+  /* Brand Accent */
+  --accent: #5855d6;
+  --accent-2: #4642c4;
+  --accent-solid: #5855d6;
+  --accent-solid-hover: #4642c4;
+  --accent-bg: #eeedff;
+  --accent-line: #c9c7fb;
+
+  /* Semantic Status Pairs — explicit foreground, background & border (>=4.5:1 text contrast) */
+  --green: #0e7251;
+  --green-bg: #e7f7f0;
+  --green-line: #a7e4cc;
+
+  --indigo: #4338ca;
+  --indigo-bg: #eef2ff;
+  --indigo-line: #c7d2fe;
+
+  --amber: #8a5100;
+  --amber-bg: #fff5e0;
+  --amber-line: #f6ce78;
+
+  --red: #b92b3a;
+  --red-bg: #fff0f1;
+  --red-line: #f4bcc2;
+
+  --violet: #5e42c1;
+  --violet-bg: #f2efff;
+  --violet-line: #d4c8fc;
+
+  --orange: #9c4a14;
+  --orange-bg: #fff2e8;
+  --orange-line: #f3c69f;
+
+  --neutral-bg: #eef1f5;
+  --neutral-line: #d5dce4;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 1px 2px rgba(20, 25, 40, 0.05);
+  --shadow: 0 1px 2px rgba(20, 25, 40, 0.04), 0 10px 30px rgba(20, 25, 40, 0.06);
+  --shadow-lg: 0 22px 60px rgba(15, 20, 35, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Layout & Layering */
+  --sidebar-w: 244px;
+  --sidebar-collapsed-w: 68px;
+  --topbar-h: 58px;
+  --z-sticky: 20;
+  --z-inspector: 15;
+  --z-sidebar: 30;
+  --z-modal: 60;
+  --z-palette: 80;
+}
+
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --canvas: #101114;
+  --surface: #181a20;
+  --surface-2: #20232b;
+  --surface-3: #282c35;
+  --hero-surface: #121318;
+  --hero-panel: #1b1d25;
+  --hero-border: #313441;
+
+  --text: #f4f4f5;
+  --muted: #b0b6c2;
+  --faint: #8e96a4;
+  --border: #30343d;
+  --border-strong: #434955;
+
+  --accent: #818cf8;
+  --accent-2: #9ca3ff;
+  --accent-solid: #4f46e5;
+  --accent-solid-hover: #4338ca;
+  --accent-bg: #252642;
+  --accent-line: #4d4e76;
+
+  --green: #52cf9d;
+  --green-bg: #153129;
+  --green-line: #235847;
+
+  --indigo: #97a6ff;
+  --indigo-bg: #1e2445;
+  --indigo-line: #3c467e;
+
+  --amber: #f5be54;
+  --amber-bg: #352b18;
+  --amber-line: #5f4c24;
+
+  --red: #ff8590;
+  --red-bg: #381f26;
+  --red-line: #6b313d;
+
+  --violet: #baa8f9;
+  --violet-bg: #2c2447;
+  --violet-line: #524384;
+
+  --orange: #eba26e;
+  --orange-bg: #36251c;
+  --orange-line: #65432e;
+
+  --neutral-bg: #242832;
+  --neutral-line: #3b4150;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 24px 68px rgba(0, 0, 0, 0.5);
+}

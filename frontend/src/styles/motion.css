@@ -1,0 +1,67 @@
+/* Purposeful Motion, Stagger Classes & Reduced-Motion Overrides (CSP-safe) */
+
+@keyframes flowPulse {
+  0%,
+  100% {
+    transform: translateX(-28px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateX(28px);
+    opacity: 1;
+  }
+}
+
+@keyframes svgDashFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes commandIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nodeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

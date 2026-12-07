@@ -1,0 +1,37 @@
+{
+  "scope": "Historical integrated v0.2.0 verification. Aggregate values only. Personal acceptance remains pending (0/10).",
+  "application_baseline": "78b81334b5fad9c20d3ed14d491d036f89ebed58",
+  "evaluations": {
+    "suite_a_deterministic_fixture": {
+      "passed_cases": 22,
+      "total_cases": 22
+    },
+    "suite_b_live_local_model": {
+      "passed_cases": 8,
+      "total_cases": 8,
+      "status": "EXECUTED"
+    },
+    "suite_c_gateway_security": {
+      "passed_checks": 12,
+      "total_checks": 12
+    }
+  },
+  "live_integration_checks": {
+    "authentication": true,
+    "agent_transparency": true,
+    "normal_10pct_and_exact_approval": true,
+    "original_25pct_denial": true,
+    "separate_10pct_recovery": true,
+    "rejection": true,
+    "cancellation": true,
+    "evidence_consistency": true,
+    "session_invalidation": true,
+    "restart_reconciliation": true
+  },
+  "fixture_telemetry_overhead": {
+    "e2e_wall_p50_delta_ms": -1.922,
+    "wall_25_trials_delta_s": -0.0874,
+    "wall_per_trial_delta_ms": -3.496,
+    "rss_delta_bytes": 573440
+  }
+}

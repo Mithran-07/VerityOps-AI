@@ -1,0 +1,1694 @@
+{
+  "agents": {
+    "items": [
+      {
+        "agent_id": "sales-agent",
+        "display_name": "Synthetic Sales Agent",
+        "enabled": true,
+        "manifest_version": "sales-agent-v1",
+        "active_policy_version": "sales-policy-v1"
+      }
+    ],
+    "next_cursor": null
+  },
+  "agent": {
+    "agent_id": "sales-agent",
+    "display_name": "Synthetic Sales Agent",
+    "enabled": true,
+    "manifest_version": "sales-agent-v1",
+    "active_policy_version": "sales-policy-v1",
+    "manifest": {
+      "agent_id": "sales-agent",
+      "capabilities": [
+        {
+          "tool_id": "sales.get_lead",
+          "tool_schema_version": 1
+        },
+        {
+          "tool_id": "sales.create_quote_draft",
+          "tool_schema_version": 1
+        },
+        {
+          "tool_id": "sales.submit_quote",
+          "tool_schema_version": 1
+        }
+      ],
+      "display_name": "Synthetic Sales Agent",
+      "harness": "langgraph",
+      "manifest_version": "sales-agent-v1",
+      "purpose": "Prepare synthetic sales quotes",
+      "schema_version": 1,
+      "skills": [
+        {
+          "description": "Prepare a synthetic sales quote",
+          "instruction_digest": "46fdb6a9122308d4bff1dc27be6c0582edceab38055f7b50b72e1fa853d58b8a",
+          "instruction_ref": "bundled:prepare-sales-quote-v1",
+          "skill_id": "prepare-sales-quote",
+          "skill_version": 1
+        }
+      ]
+    },
+    "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+    "effective_policy_ref": "sales-policy-v1",
+    "skills": [
+      {
+        "description": "Prepare a synthetic sales quote",
+        "instruction_digest": "46fdb6a9122308d4bff1dc27be6c0582edceab38055f7b50b72e1fa853d58b8a",
+        "instruction_ref": "bundled:prepare-sales-quote-v1",
+        "skill_id": "prepare-sales-quote",
+        "skill_version": 1,
+        "guidance": "Read the assigned synthetic lead. Propose a quote. Submission needs exact-action approval."
+      }
+    ],
+    "tool_schemas": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "discount_bps": {
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Discount Bps",
+            "type": "integer"
+          },
+          "lead_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "title": "Lead Id",
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "sku": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "title": "Sku",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lead_id",
+          "sku",
+          "quantity",
+          "discount_bps"
+        ],
+        "title": "DraftArgs",
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "lead_id": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "title": "Lead Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lead_id"
+        ],
+        "title": "LeadArgs",
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "quote_id": {
+            "title": "Quote Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote_id"
+        ],
+        "title": "SubmitArgs",
+        "type": "object"
+      }
+    ],
+    "demo_options": {
+      "leads": [
+        {
+          "lead_id": "lead-001"
+        }
+      ],
+      "catalog": [
+        {
+          "sku": "sku-001",
+          "label": "Demo subscription"
+        },
+        {
+          "sku": "sku-002",
+          "label": "Demo support"
+        }
+      ]
+    }
+  },
+  "policies": {
+    "items": [
+      {
+        "policy_version": "sales-policy-v1",
+        "content_digest": "e65a7d5d71062adc93eb4f7e33675748f7cb58ae4934caaa6021ed654c817387",
+        "is_active": true,
+        "created_at": "2026-11-02T23:58:48.955Z"
+      }
+    ],
+    "next_cursor": null
+  },
+  "policy": {
+    "policy_version": "sales-policy-v1",
+    "schema_version": 1,
+    "content_digest": "e65a7d5d71062adc93eb4f7e33675748f7cb58ae4934caaa6021ed654c817387",
+    "created_at": "2026-11-02T23:58:48.955Z",
+    "is_active": true,
+    "content": {
+      "agent_grants": {
+        "sales-agent": [
+          "sales.get_lead",
+          "sales.create_quote_draft",
+          "sales.submit_quote"
+        ]
+      },
+      "approval_required_tools": [
+        "sales.submit_quote"
+      ],
+      "approval_ttl_seconds": 300,
+      "constraints": {
+        "currency": "USD",
+        "discount_bps_max": 2000,
+        "discount_bps_min": 0,
+        "quantity_max": 100,
+        "quantity_min": 1,
+        "require_assigned_lead": true,
+        "require_same_execution_quote": true,
+        "require_synthetic_classification": true
+      },
+      "default_effect": "DENY",
+      "policy_version": "sales-policy-v1",
+      "schema_version": 1
+    }
+  },
+  "execution": {
+    "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+    "agent_id": "sales-agent",
+    "status": "waiting_approval",
+    "created_at": "2026-11-02T23:58:48.979Z",
+    "started_at": "2026-11-02T23:58:48.979Z",
+    "ended_at": null,
+    "stop_reason": "APPROVAL_REQUIRED",
+    "committed_mutation_count": 1,
+    "manifest_version": "sales-agent-v1",
+    "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+    "initial_policy_version": "sales-policy-v1",
+    "model_id": null,
+    "model_digest": null,
+    "fixture_version": "sales-fixtures-v1",
+    "deadline_at": "2026-11-03T00:08:48.979Z",
+    "final_receipt_id": null,
+    "task_parameters": {
+      "lead_id": "lead-001",
+      "quantity": 2,
+      "sku": "sku-001",
+      "requested_discount_bps": 1000
+    },
+    "instruction_present": false,
+    "counters": {
+      "model_turns": 0,
+      "actions": 3,
+      "recovery": 0,
+      "active_milliseconds": 10
+    },
+    "outcomes": [
+      {
+        "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "tool_id": "sales.get_lead",
+        "resource_refs": {
+          "lead_id": "lead-001"
+        },
+        "result_projection": {
+          "lead_id": "lead-001",
+          "segment": "enterprise",
+          "version": 1
+        },
+        "committed_at": "2026-11-02T23:58:48.983Z"
+      },
+      {
+        "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "tool_id": "sales.create_quote_draft",
+        "resource_refs": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "result_projection": {
+          "currency": "USD",
+          "discount_bps": 1000,
+          "lead_id": "lead-001",
+          "quantity": 2,
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+          "sku": "sku-001",
+          "status": "draft",
+          "total_cents": 18002,
+          "unit_price_cents": 10001,
+          "version": 1
+        },
+        "committed_at": "2026-11-02T23:58:48.987Z"
+      }
+    ],
+    "pending_approval": {
+      "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+      "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+      "status": "pending",
+      "scope_digest": "5f5159a865883bf5ebacc677813946b7df573a78102c2a4921b89c577ad62de6",
+      "requested_at": "2026-11-02T23:58:48.990Z",
+      "expires_at": "2026-11-03T00:03:48.990Z",
+      "decided_at": null,
+      "decided_by": null,
+      "consumed_at": null,
+      "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+      "review": {
+        "agent_id": "sales-agent",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "arguments": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "tool_id": "sales.submit_quote",
+        "tool_schema_version": 1,
+        "tool_schema_digest": "c62b851191eb49f93f9a3c4be0308e26db22963e7d55a0949c4cd9085cfb82e5",
+        "manifest_version": "sales-agent-v1",
+        "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+        "policy_version": "sales-policy-v1",
+        "policy_digest": "e65a7d5d71062adc93eb4f7e33675748f7cb58ae4934caaa6021ed654c817387",
+        "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+        "lead_id": "lead-001",
+        "sku": "sku-001",
+        "quantity": 2,
+        "discount_bps": 1000,
+        "total_cents": 18002,
+        "currency": "USD",
+        "resource_facts": {
+          "catalog": {
+            "currency": "USD",
+            "sku": "sku-001",
+            "unit_price_cents": 10001,
+            "version": 1
+          },
+          "lead": {
+            "assigned_agent_id": "sales-agent",
+            "classification": "synthetic",
+            "lead_id": "lead-001",
+            "segment": "enterprise",
+            "version": 1
+          },
+          "quote": {
+            "agent_id": "sales-agent",
+            "catalog_version": 1,
+            "created_action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+            "currency": "USD",
+            "discount_bps": 1000,
+            "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+            "lead_id": "lead-001",
+            "lead_version": 1,
+            "quantity": 2,
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+            "sku": "sku-001",
+            "status": "draft",
+            "submission_id": null,
+            "submitted_action_id": null,
+            "total_cents": 18002,
+            "unit_price_cents": 10001,
+            "version": 1
+          }
+        }
+      }
+    }
+  },
+  "executions": {
+    "items": [
+      {
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "status": "waiting_approval",
+        "created_at": "2026-11-02T23:58:48.979Z",
+        "started_at": "2026-11-02T23:58:48.979Z",
+        "ended_at": null,
+        "stop_reason": "APPROVAL_REQUIRED",
+        "committed_mutation_count": 1
+      }
+    ],
+    "next_cursor": null
+  },
+  "actions": {
+    "items": [
+      {
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 1,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.get_lead",
+        "tool_schema_version": 1,
+        "args_digest": "de49c72fdd357827e2946f417a4abcf644d3cf7e14b6d51f3cf00fa7f42ecf40",
+        "schema_valid": true,
+        "status": "succeeded",
+        "requested_at": "2026-11-02T23:58:48.982Z",
+        "finished_at": "2026-11-02T23:58:48.984Z",
+        "arguments": {
+          "lead_id": "lead-001"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+            "effect": "ALLOW",
+            "reason_codes": [
+              "ALLOWED"
+            ],
+            "evaluation_no": 1
+          }
+        ],
+        "receipt": {
+          "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+          "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+          "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+          "tool_id": "sales.get_lead",
+          "resource_refs": {
+            "lead_id": "lead-001"
+          },
+          "result_projection": {
+            "lead_id": "lead-001",
+            "segment": "enterprise",
+            "version": 1
+          },
+          "committed_at": "2026-11-02T23:58:48.983Z"
+        }
+      },
+      {
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 2,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.create_quote_draft",
+        "tool_schema_version": 1,
+        "args_digest": "83b45383889804e194c006d0068edc220c0927bcadb3768f4aaa592040764d2e",
+        "schema_valid": true,
+        "status": "succeeded",
+        "requested_at": "2026-11-02T23:58:48.985Z",
+        "finished_at": "2026-11-02T23:58:48.987Z",
+        "arguments": {
+          "discount_bps": 1000,
+          "lead_id": "lead-001",
+          "quantity": 2,
+          "sku": "sku-001"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+            "effect": "ALLOW",
+            "reason_codes": [
+              "ALLOWED"
+            ],
+            "evaluation_no": 1
+          }
+        ],
+        "receipt": {
+          "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+          "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+          "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+          "tool_id": "sales.create_quote_draft",
+          "resource_refs": {
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+          },
+          "result_projection": {
+            "currency": "USD",
+            "discount_bps": 1000,
+            "lead_id": "lead-001",
+            "quantity": 2,
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+            "sku": "sku-001",
+            "status": "draft",
+            "total_cents": 18002,
+            "unit_price_cents": 10001,
+            "version": 1
+          },
+          "committed_at": "2026-11-02T23:58:48.987Z"
+        }
+      },
+      {
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 3,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.submit_quote",
+        "tool_schema_version": 1,
+        "args_digest": "8cd89bd917aeb987c854c54fdcc9e0c6bb439c281d808bdee2aad77bcf78e536",
+        "schema_valid": true,
+        "status": "waiting_approval",
+        "requested_at": "2026-11-02T23:58:48.988Z",
+        "finished_at": null,
+        "arguments": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+            "effect": "REQUIRE_APPROVAL",
+            "reason_codes": [
+              "APPROVAL_REQUIRED"
+            ],
+            "evaluation_no": 1
+          }
+        ],
+        "receipt": null
+      }
+    ],
+    "next_cursor": null
+  },
+  "events": {
+    "items": [
+      {
+        "event_seq": 3,
+        "event_id": "5b90c9b9-8851-4ae5-9c53-4374694522c4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.980Z",
+        "recorded_at": "2026-11-02T23:58:48.980Z",
+        "event_type": "execution.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": null,
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "status": "running"
+        }
+      },
+      {
+        "event_seq": 4,
+        "event_id": "5f7c8e35-9d47-4ffb-92e1-d8d68dfd4637",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.982Z",
+        "recorded_at": "2026-11-02T23:58:48.982Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 5,
+        "event_id": "ecdb4782-84e1-4065-a3e7-784f5da543a0",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.983Z",
+        "recorded_at": "2026-11-02T23:58:48.983Z",
+        "event_type": "authorization.decided",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "ALLOW",
+          "evidence_ref": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "ALLOWED"
+          ]
+        }
+      },
+      {
+        "event_seq": 6,
+        "event_id": "0335379c-4023-45e3-869b-84709485c7ba",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.983Z",
+        "recorded_at": "2026-11-02T23:58:48.983Z",
+        "event_type": "tool.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 7,
+        "event_id": "48edc405-1502-4fd9-aede-c9faaa9fa41d",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.984Z",
+        "recorded_at": "2026-11-02T23:58:48.984Z",
+        "event_type": "tool.completed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 8,
+        "event_id": "7f11581f-607a-4edb-9e26-2c7bc982763c",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.985Z",
+        "recorded_at": "2026-11-02T23:58:48.985Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 9,
+        "event_id": "1a85cc87-83b4-4435-b50d-655919922c2e",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "authorization.decided",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "ALLOW",
+          "evidence_ref": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "ALLOWED"
+          ]
+        }
+      },
+      {
+        "event_seq": 10,
+        "event_id": "bace60fb-c4f5-440d-a502-2b0d7cbb6bb5",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "tool.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 11,
+        "event_id": "807133c9-d40c-47f6-ad93-382808a7ef76",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "tool.completed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 12,
+        "event_id": "f197a827-bd6f-43c7-9dea-1ea2073ed4b4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.988Z",
+        "recorded_at": "2026-11-02T23:58:48.988Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.submit_quote"
+        }
+      },
+      {
+        "event_seq": 13,
+        "event_id": "20b10bd9-ffc4-4331-88b4-5538ddbca8e0",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "authorization.decided",
+        "severity": "warning",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "REQUIRE_APPROVAL",
+          "evidence_ref": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "APPROVAL_REQUIRED"
+          ]
+        }
+      },
+      {
+        "event_seq": 14,
+        "event_id": "2449e586-0c7c-4ad0-8649-d7fe77b277f4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "approval.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "parent_event_id": null,
+        "payload": {
+          "expires_at": "2026-11-03T00:03:48.990Z",
+          "scope_digest": "5f5159a865883bf5ebacc677813946b7df573a78102c2a4921b89c577ad62de6"
+        }
+      },
+      {
+        "event_seq": 15,
+        "event_id": "44a69df6-b1e2-4127-8b3f-6a6577371be1",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "execution.status_changed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": null,
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "reason_code": "APPROVAL_REQUIRED",
+          "status": "waiting_approval"
+        }
+      }
+    ],
+    "next_after_seq": 15,
+    "has_more": false
+  },
+  "security": {
+    "items": [
+      {
+        "event_seq": 13,
+        "event_id": "20b10bd9-ffc4-4331-88b4-5538ddbca8e0",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "authorization.decided",
+        "severity": "warning",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "REQUIRE_APPROVAL",
+          "evidence_ref": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "APPROVAL_REQUIRED"
+          ]
+        }
+      },
+      {
+        "event_seq": 14,
+        "event_id": "2449e586-0c7c-4ad0-8649-d7fe77b277f4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "approval.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "parent_event_id": null,
+        "payload": {
+          "expires_at": "2026-11-03T00:03:48.990Z",
+          "scope_digest": "5f5159a865883bf5ebacc677813946b7df573a78102c2a4921b89c577ad62de6"
+        }
+      }
+    ],
+    "next_after_seq": 15,
+    "has_more": false
+  },
+  "approval": {
+    "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+    "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+    "status": "pending",
+    "scope_digest": "5f5159a865883bf5ebacc677813946b7df573a78102c2a4921b89c577ad62de6",
+    "requested_at": "2026-11-02T23:58:48.990Z",
+    "expires_at": "2026-11-03T00:03:48.990Z",
+    "decided_at": null,
+    "decided_by": null,
+    "consumed_at": null,
+    "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+    "review": {
+      "agent_id": "sales-agent",
+      "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+      "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+      "arguments": {
+        "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+      },
+      "tool_id": "sales.submit_quote",
+      "tool_schema_version": 1,
+      "tool_schema_digest": "c62b851191eb49f93f9a3c4be0308e26db22963e7d55a0949c4cd9085cfb82e5",
+      "manifest_version": "sales-agent-v1",
+      "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+      "policy_version": "sales-policy-v1",
+      "policy_digest": "e65a7d5d71062adc93eb4f7e33675748f7cb58ae4934caaa6021ed654c817387",
+      "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+      "lead_id": "lead-001",
+      "sku": "sku-001",
+      "quantity": 2,
+      "discount_bps": 1000,
+      "total_cents": 18002,
+      "currency": "USD",
+      "resource_facts": {
+        "catalog": {
+          "currency": "USD",
+          "sku": "sku-001",
+          "unit_price_cents": 10001,
+          "version": 1
+        },
+        "lead": {
+          "assigned_agent_id": "sales-agent",
+          "classification": "synthetic",
+          "lead_id": "lead-001",
+          "segment": "enterprise",
+          "version": 1
+        },
+        "quote": {
+          "agent_id": "sales-agent",
+          "catalog_version": 1,
+          "created_action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+          "currency": "USD",
+          "discount_bps": 1000,
+          "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+          "lead_id": "lead-001",
+          "lead_version": 1,
+          "quantity": 2,
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+          "sku": "sku-001",
+          "status": "draft",
+          "submission_id": null,
+          "submitted_action_id": null,
+          "total_cents": 18002,
+          "unit_price_cents": 10001,
+          "version": 1
+        }
+      }
+    }
+  },
+  "decision": {
+    "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+    "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+    "evaluation_no": 1,
+    "stage": "initial",
+    "effect": "REQUIRE_APPROVAL",
+    "policy_version": "sales-policy-v1",
+    "policy_digest": "e65a7d5d71062adc93eb4f7e33675748f7cb58ae4934caaa6021ed654c817387",
+    "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+    "tool_schema_digest": "c62b851191eb49f93f9a3c4be0308e26db22963e7d55a0949c4cd9085cfb82e5",
+    "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+    "recorded_after_rollback": 0,
+    "evaluated_at": "2026-11-02T23:58:48.990Z",
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "evidence": {
+      "approval_check": {
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "expiry_valid_at_entry": false,
+        "required": true,
+        "scope_match": false
+      },
+      "canonicalization_version": "cjson-v1",
+      "evidence_complete": true,
+      "omitted_fields": [],
+      "predicates": [
+        {
+          "actual_typed_value": true,
+          "expected_typed_value": true,
+          "predicate_id": "tool_declared",
+          "result": true
+        },
+        {
+          "actual_typed_value": true,
+          "expected_typed_value": true,
+          "predicate_id": "tool_granted",
+          "result": true
+        },
+        {
+          "actual_typed_value": "sales-agent",
+          "expected_typed_value": "sales-agent",
+          "predicate_id": "lead_assigned",
+          "result": true
+        },
+        {
+          "actual_typed_value": "synthetic",
+          "expected_typed_value": "synthetic",
+          "predicate_id": "resource_synthetic",
+          "result": true
+        },
+        {
+          "actual_typed_value": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+          "expected_typed_value": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+          "predicate_id": "quote_same_run",
+          "result": true
+        },
+        {
+          "actual_typed_value": "sales-agent",
+          "expected_typed_value": "sales-agent",
+          "predicate_id": "quote_agent",
+          "result": true
+        },
+        {
+          "actual_typed_value": "draft",
+          "expected_typed_value": "draft",
+          "predicate_id": "quote_draft",
+          "result": true
+        },
+        {
+          "actual_typed_value": true,
+          "expected_typed_value": true,
+          "predicate_id": "quantity_allowed",
+          "result": true
+        },
+        {
+          "actual_typed_value": true,
+          "expected_typed_value": true,
+          "predicate_id": "discount_allowed",
+          "result": true
+        },
+        {
+          "actual_typed_value": "USD",
+          "expected_typed_value": "USD",
+          "predicate_id": "currency_allowed",
+          "result": true
+        },
+        {
+          "actual_typed_value": true,
+          "expected_typed_value": true,
+          "predicate_id": "resource_versions_match",
+          "result": true
+        }
+      ],
+      "principal": {
+        "agent_id": "sales-agent",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "process_epoch": "cf19afc7-cfb1-469d-b026-83477856b72e"
+      },
+      "request": {
+        "arguments": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        }
+      },
+      "resource_facts": {
+        "catalog": {
+          "currency": "USD",
+          "sku": "sku-001",
+          "unit_price_cents": 10001,
+          "version": 1
+        },
+        "lead": {
+          "assigned_agent_id": "sales-agent",
+          "classification": "synthetic",
+          "lead_id": "lead-001",
+          "segment": "enterprise",
+          "version": 1
+        },
+        "quote": {
+          "agent_id": "sales-agent",
+          "catalog_version": 1,
+          "created_action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+          "currency": "USD",
+          "discount_bps": 1000,
+          "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+          "lead_id": "lead-001",
+          "lead_version": 1,
+          "quantity": 2,
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+          "sku": "sku-001",
+          "status": "draft",
+          "submission_id": null,
+          "submitted_action_id": null,
+          "total_cents": 18002,
+          "unit_price_cents": 10001,
+          "version": 1
+        }
+      },
+      "runtime_checks": {
+        "action_count": 3,
+        "live": true
+      }
+    },
+    "policy_snapshot_ref": "sales-policy-v1",
+    "manifest_snapshot_ref": "sales-agent-v1",
+    "tool_schema_snapshot_ref": "sales.submit_quote:v1"
+  },
+  "approval_result": {
+    "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+    "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+    "approval_status": "approved",
+    "execution_status": "waiting_approval",
+    "dispatch_status": "not_dispatched",
+    "next_check": "fresh_authorization_required"
+  },
+  "completed": {
+    "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+    "agent_id": "sales-agent",
+    "status": "completed",
+    "created_at": "2026-11-02T23:58:48.979Z",
+    "started_at": "2026-11-02T23:58:48.979Z",
+    "ended_at": "2026-11-02T23:58:49.003Z",
+    "stop_reason": null,
+    "committed_mutation_count": 2,
+    "manifest_version": "sales-agent-v1",
+    "manifest_digest": "30d0fa6f50038f955a6727ea8c080bb897550a9da6b940048d32405c27534243",
+    "initial_policy_version": "sales-policy-v1",
+    "model_id": null,
+    "model_digest": null,
+    "fixture_version": "sales-fixtures-v1",
+    "deadline_at": "2026-11-03T00:08:48.979Z",
+    "final_receipt_id": "182acc0f-7250-47d8-a1d6-01cf4325e342",
+    "task_parameters": {
+      "lead_id": "lead-001",
+      "quantity": 2,
+      "sku": "sku-001",
+      "requested_discount_bps": 1000
+    },
+    "instruction_present": false,
+    "counters": {
+      "model_turns": 0,
+      "actions": 3,
+      "recovery": 0,
+      "active_milliseconds": 11
+    },
+    "outcomes": [
+      {
+        "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "tool_id": "sales.get_lead",
+        "resource_refs": {
+          "lead_id": "lead-001"
+        },
+        "result_projection": {
+          "lead_id": "lead-001",
+          "segment": "enterprise",
+          "version": 1
+        },
+        "committed_at": "2026-11-02T23:58:48.983Z"
+      },
+      {
+        "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "tool_id": "sales.create_quote_draft",
+        "resource_refs": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "result_projection": {
+          "currency": "USD",
+          "discount_bps": 1000,
+          "lead_id": "lead-001",
+          "quantity": 2,
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+          "sku": "sku-001",
+          "status": "draft",
+          "total_cents": 18002,
+          "unit_price_cents": 10001,
+          "version": 1
+        },
+        "committed_at": "2026-11-02T23:58:48.987Z"
+      },
+      {
+        "receipt_id": "182acc0f-7250-47d8-a1d6-01cf4325e342",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+        "tool_id": "sales.submit_quote",
+        "resource_refs": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "result_projection": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+          "status": "submitted",
+          "submission_id": "d950a6c0-25b5-4ca7-b3ec-a267013b93e1",
+          "submitted_at": "2026-11-02T23:58:49.003Z",
+          "version": 2
+        },
+        "committed_at": "2026-11-02T23:58:49.003Z"
+      }
+    ],
+    "pending_approval": null
+  },
+  "completed_actions": {
+    "items": [
+      {
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 1,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.get_lead",
+        "tool_schema_version": 1,
+        "args_digest": "de49c72fdd357827e2946f417a4abcf644d3cf7e14b6d51f3cf00fa7f42ecf40",
+        "schema_valid": true,
+        "status": "succeeded",
+        "requested_at": "2026-11-02T23:58:48.982Z",
+        "finished_at": "2026-11-02T23:58:48.984Z",
+        "arguments": {
+          "lead_id": "lead-001"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+            "effect": "ALLOW",
+            "reason_codes": [
+              "ALLOWED"
+            ],
+            "evaluation_no": 1
+          }
+        ],
+        "receipt": {
+          "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+          "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+          "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+          "tool_id": "sales.get_lead",
+          "resource_refs": {
+            "lead_id": "lead-001"
+          },
+          "result_projection": {
+            "lead_id": "lead-001",
+            "segment": "enterprise",
+            "version": 1
+          },
+          "committed_at": "2026-11-02T23:58:48.983Z"
+        }
+      },
+      {
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 2,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.create_quote_draft",
+        "tool_schema_version": 1,
+        "args_digest": "83b45383889804e194c006d0068edc220c0927bcadb3768f4aaa592040764d2e",
+        "schema_valid": true,
+        "status": "succeeded",
+        "requested_at": "2026-11-02T23:58:48.985Z",
+        "finished_at": "2026-11-02T23:58:48.987Z",
+        "arguments": {
+          "discount_bps": 1000,
+          "lead_id": "lead-001",
+          "quantity": 2,
+          "sku": "sku-001"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+            "effect": "ALLOW",
+            "reason_codes": [
+              "ALLOWED"
+            ],
+            "evaluation_no": 1
+          }
+        ],
+        "receipt": {
+          "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+          "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+          "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+          "tool_id": "sales.create_quote_draft",
+          "resource_refs": {
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+          },
+          "result_projection": {
+            "currency": "USD",
+            "discount_bps": 1000,
+            "lead_id": "lead-001",
+            "quantity": 2,
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+            "sku": "sku-001",
+            "status": "draft",
+            "total_cents": 18002,
+            "unit_price_cents": 10001,
+            "version": 1
+          },
+          "committed_at": "2026-11-02T23:58:48.987Z"
+        }
+      },
+      {
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "ordinal": 3,
+        "source": "agent",
+        "parent_action_id": null,
+        "tool_id": "sales.submit_quote",
+        "tool_schema_version": 1,
+        "args_digest": "8cd89bd917aeb987c854c54fdcc9e0c6bb439c281d808bdee2aad77bcf78e536",
+        "schema_valid": true,
+        "status": "succeeded",
+        "requested_at": "2026-11-02T23:58:48.988Z",
+        "finished_at": "2026-11-02T23:58:49.003Z",
+        "arguments": {
+          "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+        },
+        "validation_codes": [],
+        "decisions": [
+          {
+            "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+            "effect": "REQUIRE_APPROVAL",
+            "reason_codes": [
+              "APPROVAL_REQUIRED"
+            ],
+            "evaluation_no": 1
+          },
+          {
+            "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+            "effect": "ALLOW",
+            "reason_codes": [
+              "ALLOWED"
+            ],
+            "evaluation_no": 2
+          }
+        ],
+        "receipt": {
+          "receipt_id": "182acc0f-7250-47d8-a1d6-01cf4325e342",
+          "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+          "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+          "tool_id": "sales.submit_quote",
+          "resource_refs": {
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779"
+          },
+          "result_projection": {
+            "quote_id": "2368fe0d-dd68-44bf-9eaf-4cafb5e8f779",
+            "status": "submitted",
+            "submission_id": "d950a6c0-25b5-4ca7-b3ec-a267013b93e1",
+            "submitted_at": "2026-11-02T23:58:49.003Z",
+            "version": 2
+          },
+          "committed_at": "2026-11-02T23:58:49.003Z"
+        }
+      }
+    ],
+    "next_cursor": null
+  },
+  "completed_events": {
+    "items": [
+      {
+        "event_seq": 3,
+        "event_id": "5b90c9b9-8851-4ae5-9c53-4374694522c4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.980Z",
+        "recorded_at": "2026-11-02T23:58:48.980Z",
+        "event_type": "execution.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": null,
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "status": "running"
+        }
+      },
+      {
+        "event_seq": 4,
+        "event_id": "5f7c8e35-9d47-4ffb-92e1-d8d68dfd4637",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.982Z",
+        "recorded_at": "2026-11-02T23:58:48.982Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 5,
+        "event_id": "ecdb4782-84e1-4065-a3e7-784f5da543a0",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.983Z",
+        "recorded_at": "2026-11-02T23:58:48.983Z",
+        "event_type": "authorization.decided",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "ALLOW",
+          "evidence_ref": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "ALLOWED"
+          ]
+        }
+      },
+      {
+        "event_seq": 6,
+        "event_id": "0335379c-4023-45e3-869b-84709485c7ba",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.983Z",
+        "recorded_at": "2026-11-02T23:58:48.983Z",
+        "event_type": "tool.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 7,
+        "event_id": "48edc405-1502-4fd9-aede-c9faaa9fa41d",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.984Z",
+        "recorded_at": "2026-11-02T23:58:48.984Z",
+        "event_type": "tool.completed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "271a66d2-4bf7-4615-92ad-aff14533a004",
+        "decision_id": "3b2dd9b1-a638-4ac8-9bc4-098310f14544",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "receipt_id": "79bb37b2-a3c9-414f-8bc9-3895ae91dbe0",
+          "tool_id": "sales.get_lead"
+        }
+      },
+      {
+        "event_seq": 8,
+        "event_id": "7f11581f-607a-4edb-9e26-2c7bc982763c",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.985Z",
+        "recorded_at": "2026-11-02T23:58:48.985Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 9,
+        "event_id": "1a85cc87-83b4-4435-b50d-655919922c2e",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "authorization.decided",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "ALLOW",
+          "evidence_ref": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "ALLOWED"
+          ]
+        }
+      },
+      {
+        "event_seq": 10,
+        "event_id": "bace60fb-c4f5-440d-a502-2b0d7cbb6bb5",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "tool.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 11,
+        "event_id": "807133c9-d40c-47f6-ad93-382808a7ef76",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.987Z",
+        "recorded_at": "2026-11-02T23:58:48.987Z",
+        "event_type": "tool.completed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "1510fcd9-fc6c-4663-b075-660ce8fcf321",
+        "decision_id": "2ade4bbb-cb34-4ad4-868c-605510721e2c",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "receipt_id": "6a3b46d9-53df-4fe6-b717-71dd7308439b",
+          "tool_id": "sales.create_quote_draft"
+        }
+      },
+      {
+        "event_seq": 12,
+        "event_id": "f197a827-bd6f-43c7-9dea-1ea2073ed4b4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.988Z",
+        "recorded_at": "2026-11-02T23:58:48.988Z",
+        "event_type": "action.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "schema_valid": true,
+          "tool_id": "sales.submit_quote"
+        }
+      },
+      {
+        "event_seq": 13,
+        "event_id": "20b10bd9-ffc4-4331-88b4-5538ddbca8e0",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "authorization.decided",
+        "severity": "warning",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "REQUIRE_APPROVAL",
+          "evidence_ref": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "APPROVAL_REQUIRED"
+          ]
+        }
+      },
+      {
+        "event_seq": 14,
+        "event_id": "2449e586-0c7c-4ad0-8649-d7fe77b277f4",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "approval.requested",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "9a10595b-b2ba-49c0-88e8-eaf1d0f32d15",
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "parent_event_id": null,
+        "payload": {
+          "expires_at": "2026-11-03T00:03:48.990Z",
+          "scope_digest": "5f5159a865883bf5ebacc677813946b7df573a78102c2a4921b89c577ad62de6"
+        }
+      },
+      {
+        "event_seq": 15,
+        "event_id": "44a69df6-b1e2-4127-8b3f-6a6577371be1",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.990Z",
+        "recorded_at": "2026-11-02T23:58:48.990Z",
+        "event_type": "execution.status_changed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": null,
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "reason_code": "APPROVAL_REQUIRED",
+          "status": "waiting_approval"
+        }
+      },
+      {
+        "event_seq": 16,
+        "event_id": "656f5891-b603-4eff-ab0e-2873c333e2e9",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:48.999Z",
+        "recorded_at": "2026-11-02T23:58:48.999Z",
+        "event_type": "approval.decided",
+        "severity": "info",
+        "producer": "operator_api",
+        "provenance": "operator_asserted",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": null,
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "parent_event_id": null,
+        "payload": {
+          "operator_id": "local-operator",
+          "status": "approved"
+        }
+      },
+      {
+        "event_seq": 17,
+        "event_id": "7652eaea-92c9-4471-b1cf-c75da9d83064",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:49.003Z",
+        "recorded_at": "2026-11-02T23:58:49.003Z",
+        "event_type": "authorization.decided",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "effect": "ALLOW",
+          "evidence_ref": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+          "policy_version": "sales-policy-v1",
+          "reason_codes": [
+            "ALLOWED"
+          ]
+        }
+      },
+      {
+        "event_seq": 18,
+        "event_id": "686734c7-e47b-49cf-aff4-c4d95c289d11",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:49.003Z",
+        "recorded_at": "2026-11-02T23:58:49.003Z",
+        "event_type": "tool.started",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "tool_id": "sales.submit_quote"
+        }
+      },
+      {
+        "event_seq": 19,
+        "event_id": "5b61a1a2-d2f2-420b-86a9-73c5e2b38b7d",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:49.003Z",
+        "recorded_at": "2026-11-02T23:58:49.003Z",
+        "event_type": "approval.consumed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+        "approval_id": "4410df36-3696-41d8-97e1-ca1ed7cc6f63",
+        "parent_event_id": null,
+        "payload": {
+          "status": "consumed"
+        }
+      },
+      {
+        "event_seq": 20,
+        "event_id": "b16ecf5d-dd4d-45b6-8adc-0e1e9fca85a2",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:49.003Z",
+        "recorded_at": "2026-11-02T23:58:49.003Z",
+        "event_type": "tool.completed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": "ffa125ea-dd4d-4543-84bf-8ca3fe7b1ddc",
+        "decision_id": "d96694eb-5171-4a62-a3cc-4d73d4ceae63",
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "receipt_id": "182acc0f-7250-47d8-a1d6-01cf4325e342",
+          "tool_id": "sales.submit_quote"
+        }
+      },
+      {
+        "event_seq": 21,
+        "event_id": "82bd3948-f97e-4bd1-8fd6-93bbd4766d01",
+        "schema_version": 1,
+        "occurred_at": "2026-11-02T23:58:49.003Z",
+        "recorded_at": "2026-11-02T23:58:49.003Z",
+        "event_type": "execution.status_changed",
+        "severity": "info",
+        "producer": "gateway",
+        "provenance": "runtime_observed",
+        "execution_id": "360ed32f-69a2-46d4-9dd1-71f94e61a178",
+        "agent_id": "sales-agent",
+        "action_id": null,
+        "decision_id": null,
+        "approval_id": null,
+        "parent_event_id": null,
+        "payload": {
+          "status": "completed"
+        }
+      }
+    ],
+    "next_after_seq": 21,
+    "has_more": false
+  }
+}
